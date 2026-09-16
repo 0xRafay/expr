@@ -96,6 +96,7 @@ bool lexer(const char *input) {
                 break;
             default:
                 fprintf(stderr, "unknown char: '%c'\n", c);
+                tokenlist_free(&token_list);
                 return false;
             }
         }
