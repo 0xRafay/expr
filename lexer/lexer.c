@@ -5,6 +5,8 @@ void tokenlist_init(TokenList *list) {
     list->count = 0;
     list->cap = 0;
 }
+void tokenlist_free(TokenList *list) {
+    free(list->token);
     list->token = NULL;
     list->count = 0;
     list->cap = 0;
@@ -101,5 +103,6 @@ bool lexer(const char *input) {
     }
 
     tokenlist_print(&token_list);
+    tokenlist_free(&token_list);
     return true;
 }
