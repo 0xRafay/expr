@@ -50,6 +50,8 @@ bool lexer(const char *input) {
     size_t sizeOfInput = strlen(input);
     size_t pos = 0;
 
+    bool ok = false;
+
     TokenList token_list;
 
     tokenlist_init(&token_list);
@@ -96,14 +98,16 @@ bool lexer(const char *input) {
                 break;
             default:
                 fprintf(stderr, "unknown char: '%c'\n", c);
-                tokenlist_free(&token_list);
-                return false;
+                goto cleanup;
             }
         }
         tokenlist_push(&token_list, t);
     }
 
     tokenlist_print(&token_list);
+    ok = true;
+
+cleanup:
     tokenlist_free(&token_list);
-    return true;
+    return ok;
 }
