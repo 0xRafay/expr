@@ -1,15 +1,16 @@
 #include "./lexer.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
-void tokenlist_init(struct TokenList *list) {
+void tokenlist_init(TokenList *list) {
+    list->token = NULL;
+    list->count = 0;
+    list->cap = 0;
+}
     list->token = NULL;
     list->count = 0;
     list->cap = 0;
 }
 
-bool tokenlist_push(struct TokenList *list, Token t) {
+bool tokenlist_push(TokenList *list, Token t) {
 
     if (list->count >= list->cap) {
 
@@ -33,7 +34,7 @@ bool tokenlist_push(struct TokenList *list, Token t) {
     return true;
 }
 
-void tokenlist_print(struct TokenList *list) {
+void tokenlist_print(TokenList *list) {
     printf("TokenList count = %zu cap = %zu\n", list->count, list->cap);
 
     for (size_t i = 0; i < list->count; i++) {
@@ -47,7 +48,8 @@ bool lexer(const char *input) {
     size_t sizeOfInput = strlen(input);
     size_t pos = 0;
 
-    struct TokenList token_list;
+    TokenList token_list;
+
     tokenlist_init(&token_list);
 
     while (pos < sizeOfInput) {

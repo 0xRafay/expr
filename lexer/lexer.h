@@ -25,11 +25,11 @@ typedef struct {
 } Token;
 
 // supposed to store a list of Tokens, and their count too
-struct TokenList {
+typedef struct TokenList {
     Token *token;
     size_t count;
     size_t cap;
-};
+} TokenList;
 
 bool lexer(const char *input);
 
