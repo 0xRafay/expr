@@ -2,17 +2,13 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
-// the lexer is mostly complete.
-// TODO: Make a way to store the lex output in some sort of a list
 
-// just testing things out
 void tokenlist_init(struct TokenList *list) {
     list->token = NULL;
     list->count = 0;
     list->cap = 0;
 }
 
-// supposed to allocate the TokenList, so we can store the tokens
 bool tokenlist_push(struct TokenList *list, Token t) {
 
     if (list->count >= list->cap) {
@@ -29,9 +25,6 @@ bool tokenlist_push(struct TokenList *list, Token t) {
         if (!new_token) {
             return false;
         }
-        // token, was basically the pointer to the struct `Token`
-        // so, this just makes or "reallocs" the size of the struct,
-        // and assigns the "new" address to this pointer
         list->token = new_token;
         list->cap = new_cap;
     }
@@ -45,7 +38,7 @@ void tokenlist_print(struct TokenList *list) {
 
     for (size_t i = 0; i < list->count; i++) {
         printf("type = [%d]\n", list->token[i].type);
-        printf("value = [%fd]\n", list->token[i].value);
+        printf("value = [%f]\n", list->token[i].value);
     }
 }
 
@@ -57,7 +50,6 @@ bool lexer(const char *input) {
     struct TokenList token_list;
     tokenlist_init(&token_list);
 
-    // ok
     while (pos < sizeOfInput) {
         char c = input[pos];
         Token t;
