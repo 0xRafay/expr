@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef enum {
@@ -23,10 +24,11 @@ typedef struct {
     double value;
 } Token;
 
-// supposed to store a list of Tokens, and their count too 
+// supposed to store a list of Tokens, and their count too
 struct TokenList {
     Token *token;
     size_t count;
+    size_t cap;
 };
 
 bool lexer(const char *input);
