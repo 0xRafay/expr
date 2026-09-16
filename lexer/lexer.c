@@ -101,7 +101,10 @@ bool lexer(const char *input) {
                 goto cleanup;
             }
         }
-        tokenlist_push(&token_list, t);
+        if (!tokenlist_push(&token_list, t)) {
+            fprintf(stderr, "out of memory\n");
+            goto cleanup;
+        }
     }
 
     tokenlist_print(&token_list);
