@@ -1,6 +1,7 @@
-#include <stdio.h>
-#include "lexer/lexer.h"
 #include "lexer/lexer.c"
+#include "lexer/lexer.h"
+#include "parser/parser.h"
+#include "parser/parser.c"
 
 int main() {
     char input[200];
@@ -11,6 +12,8 @@ int main() {
     }
     printf("%s", input);
 
-    lexer(input);
+    TokenList list = lexer(input);
+    parser(&list);
+    tokenlist_free(&list);
     return 0;
 }

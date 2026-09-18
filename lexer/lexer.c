@@ -45,12 +45,10 @@ void tokenlist_print(TokenList *list) {
     }
 }
 
-bool lexer(const char *input) {
+TokenList lexer(const char *input) {
 
     size_t sizeOfInput = strlen(input);
     size_t pos = 0;
-
-    bool ok = false;
 
     TokenList token_list;
 
@@ -98,19 +96,13 @@ bool lexer(const char *input) {
                 break;
             default:
                 fprintf(stderr, "unknown char: '%c'\n", c);
-                goto cleanup;
             }
         }
         if (!tokenlist_push(&token_list, t)) {
             fprintf(stderr, "out of memory\n");
-            goto cleanup;
         }
     }
-
     tokenlist_print(&token_list);
-    ok = true;
 
-cleanup:
-    tokenlist_free(&token_list);
-    return ok;
+    return token_list;
 }

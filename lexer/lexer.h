@@ -31,6 +31,6 @@ typedef struct TokenList {
     size_t cap;
 } TokenList;
 
-bool lexer(const char *input);
+TokenList lexer(const char *input);
 
 #endif // !LEXER
