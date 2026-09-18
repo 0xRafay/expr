@@ -8,8 +8,8 @@ typedef struct Node {
     union {
         char op;
         struct {
-            Node *left;
-            Node *right;
+            struct Node *left;
+            struct Node *right;
         } pair;
     } as;
 } Node;
