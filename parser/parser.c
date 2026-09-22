@@ -29,7 +29,7 @@ Node *node_init() {
         exit(1);
     }
     n->kind = 0; // default is literal
-    n->value = 0;
+    n->as.value = 0;
     n->as.pair.left = NULL;
     n->as.pair.right = NULL;
 
@@ -51,7 +51,7 @@ Node *mek_num(double value) {
     Node *n = node_init();
 
     n->kind = NUM;
-    n->value = value;
+    n->as.value = value;
 
     return n;
 }
@@ -72,7 +72,7 @@ void print_ast(Node *node, int indent) {
         printf("    ");
     }
     if (node->kind == NUM) {
-        printf("NUM(%.2f)\n", node->value);
+        printf("NUM(%.2f)\n", node->as.value);
     } else {
         printf("OP(%d)\n", node->kind);
 
@@ -107,11 +107,6 @@ Node *parse_expr(TokenList *tokenlist, size_t *pos) {
 }
 void parser(TokenList *tokenlist) {
     size_t pos = 0;
-    // left of an op (+, -, /, *)
-    //
-    // NOTE: need to make this recursively search and get all expressions
-    // rn, it only grabs 3 tokens
-    // *gasp* TIME FOR A RECURSIVE DESCENT PARSER
     
     Node *root = parse_expr(tokenlist, &pos);
 

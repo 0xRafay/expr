@@ -4,9 +4,8 @@
 
 typedef struct Node {
     TokenType kind;
-    double value;
     union {
-        char op;
+        double value;
         struct {
             struct Node *left;
             struct Node *right;
