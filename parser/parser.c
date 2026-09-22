@@ -1,5 +1,6 @@
 #include "parser.h"
 #include "../lexer/lexer.h"
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -80,21 +81,40 @@ void print_ast(Node *node, int indent) {
     }
 }
 
+Node *parse_num(TokenList *tokenlist, size_t *pos) {
+    Token t = forward(tokenlist, pos);
+    return mek_num(t.value);
+}
+// some recursion is supposed to happening here.
+// soo??
+// its gonna use parse_num
+Node *parse_expr(TokenList *tokenlist, size_t *pos) {
+    Node *left = parse_num(tokenlist, pos);
+
+    // not actually the op_token, but we assume it is.
+    Token op_token = peek(tokenlist, pos);
+
+    if (op_token.type == PLUS || op_token.type == MINUS ||
+        op_token.type == DIV || op_token.type == MULT) {
+
+        forward(tokenlist, pos);
+
+        Node *right = parse_expr(tokenlist, pos);
+
+        return mek_op(op_token.type, left, right);
+    }
+    return left;
+}
 void parser(TokenList *tokenlist) {
     size_t pos = 0;
     // left of an op (+, -, /, *)
-    Token left_tok = forward(tokenlist, &pos);
-    Node *left_node = mek_num(left_tok.value);
+    //
+    // NOTE: need to make this recursively search and get all expressions
+    // rn, it only grabs 3 tokens
+    // *gasp* TIME FOR A RECURSIVE DESCENT PARSER
+    
+    Node *root = parse_expr(tokenlist, &pos);
 
-    // the op.
-    Token op_token = forward(tokenlist, &pos);
-
-    // right of an op (+, -, /, *)
-    Token right_tok = forward(tokenlist, &pos);
-    Node *right_node = mek_num(right_tok.value);
-
-    // combining to an op node.
-    Node *root = mek_op(op_token.type, left_node, right_node);
     printf("\nAST!!!\n\n");
     print_ast(root, 0);
 }
