@@ -10,7 +10,7 @@ typedef struct Node {
             struct Node *left;
             struct Node *right;
         } pair;
-    } as;
+    }as;
 } Node;
 
 void parser(TokenList *tokenlist);

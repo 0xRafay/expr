@@ -13,7 +13,9 @@ int main() {
     printf("%s", input);
 
     TokenList list = lexer(input);
+
     parser(&list);
     tokenlist_free(&list);
+
     return 0;
 }

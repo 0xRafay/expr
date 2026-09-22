@@ -1,8 +1,5 @@
 #include "parser.h"
 #include "../lexer/lexer.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 Token forward(TokenList *tokenlist, size_t *pos) {
     return tokenlist->token[(*pos)++];
@@ -17,11 +14,11 @@ Node *node_init() {
         fprintf(stderr, "out of memory\n");
         exit(1);
     }
-    n->kind = 0; // default is literal
-    n->as.value = 0;
-    n->as.pair.left = NULL;
-    n->as.pair.right = NULL;
-
+    // n->kind = 0; // default is literal
+    // n->as.value = 0;
+    // n->as.pair.left = NULL;
+    // n->as.pair.right = NULL;
+    memset(n, 0, sizeof(*n));
     return n;
 }
 Node *mek_num(double value) {
@@ -82,7 +79,7 @@ Node *parse_expr(TokenList *tokenlist, size_t *pos) {
 }
 void parser(TokenList *tokenlist) {
     size_t pos = 0;
-    
+
     Node *root = parse_expr(tokenlist, &pos);
 
     printf("\nAST!!!\n\n");
