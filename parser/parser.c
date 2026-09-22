@@ -4,17 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// a parser is supposed to take the TokenList
-// and try to form an AST
-// so, i now need nodes with data from tokenlist
-// rn, how is it supposed to take tokenlist.
-// well, tokenlist is a pointer to a dynamic array.
-// so does that mean that tokenlist is just tokenlist[0],
-// well, no actually cuz its a dynamic array.
-
-// here tokenlist is passed by pointer.
-// tokenlist contains type struct Token + some info about the tokens, like.
-// tokencount token cap
 Token forward(TokenList *tokenlist, size_t *pos) {
     return tokenlist->token[(*pos)++];
 }
@@ -35,18 +24,6 @@ Node *node_init() {
 
     return n;
 }
-// so my goal is to build an AST, how do i build it?
-// an AST is supposed to have nodes, so first i need to build a node.
-// my initial plan was to have one func to make a new node. and give it info
-// based on what i have in the token
-// but, that would or possibly could make a mess, so i plan on seperating the
-// functions to make the tokens
-// the first thing i need to do is to make a number node. and see how that would
-// look like. a num node does not have a left or right, it just has a value, an
-// op node will have a pointer to left and right. and those pointer will be
-// pointing to either another op or num in a default case
-// so, lets not worry about that right now.
-
 Node *mek_num(double value) {
     Node *n = node_init();
 
@@ -85,9 +62,7 @@ Node *parse_num(TokenList *tokenlist, size_t *pos) {
     Token t = forward(tokenlist, pos);
     return mek_num(t.value);
 }
-// some recursion is supposed to happening here.
-// soo??
-// its gonna use parse_num
+
 Node *parse_expr(TokenList *tokenlist, size_t *pos) {
     Node *left = parse_num(tokenlist, pos);
 
