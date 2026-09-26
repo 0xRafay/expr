@@ -1,6 +1,9 @@
 #include "parser.h"
 #include "../lexer/lexer.h"
 
+// NOTE: Now, i need to find a way to add precendence to the tree.
+// so it knows when or whats
+
 Token forward(TokenList *tokenlist, size_t *pos) {
     return tokenlist->token[(*pos)++];
 }
@@ -59,8 +62,10 @@ Node *parse_num(TokenList *tokenlist, size_t *pos) {
     Token t = forward(tokenlist, pos);
     return mek_num(t.value);
 }
-
+// builds a tree from Bottom-up + right-to-left
 Node *parse_expr(TokenList *tokenlist, size_t *pos) {
+    // for now, it can make something like
+    // <NUM> <OP> <NUM> <OP> <NUM> ...
     Node *left = parse_num(tokenlist, pos);
 
     // not actually the op_token, but we assume it is.
@@ -70,7 +75,7 @@ Node *parse_expr(TokenList *tokenlist, size_t *pos) {
         op_token.type == DIV || op_token.type == MULT) {
 
         forward(tokenlist, pos);
-
+        // recursion happens here
         Node *right = parse_expr(tokenlist, pos);
 
         return mek_op(op_token.type, left, right);

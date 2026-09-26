@@ -23,7 +23,8 @@ bool tokenlist_push(TokenList *list, Token t) {
         } else {
             new_cap = list->cap * 2;
         }
-        Token *new_token = realloc(list->token, new_cap * sizeof(Token));
+        Token *new_token =
+            (Token *)realloc(list->token, new_cap * sizeof(Token));
 
         if (!new_token) {
             return false;
