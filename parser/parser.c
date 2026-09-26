@@ -92,7 +92,7 @@ Node *parse_expr(TokenList *tokenlist, size_t *pos) {
     }
     return left;
 }
-void parser(TokenList *tokenlist) {
+Node *parser(TokenList *tokenlist) {
     size_t pos = 0;
 
     Node *root = parse_expr(tokenlist, &pos);

@@ -13,6 +13,6 @@ typedef struct Node {
     }as;
 } Node;
 
-void parser(TokenList *tokenlist);
+Node *parser(TokenList *tokenlist);
 
 #endif // !PARSER_H
