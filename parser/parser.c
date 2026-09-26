@@ -1,14 +1,6 @@
 #include "parser.h"
 #include "../lexer/lexer.h"
 
-// NOTE: Now, i need to find a way to add precendence to the tree.
-// so it knows when or whats
-
-// one way to add precendence is to parse * & / differently
-// from + and - . cuz they behave differently.
-// the current way the tree is always right associated.
-// which isnt how math is supposed to work
-//
 Token forward(TokenList *tokenlist, size_t *pos) {
     return tokenlist->token[(*pos)++];
 }
