@@ -99,4 +99,6 @@ Node *parser(TokenList *tokenlist) {
 
     printf("\nAST!!!\n\n");
     print_ast(root, 0);
+
+    return root;
 }
