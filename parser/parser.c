@@ -50,7 +50,8 @@ Node *parse_num(TokenList *tokenlist, size_t *pos) {
     if (t.type == NUM) {
         return mek_num(t.value);
     }
-    fprintf(stderr, "error: expected a number (type = 0), got type %d\n", t.type);
+    fprintf(stderr, "error: expected a number (type = 0), got type %d\n",
+            t.type);
     exit(1);
 }
 
