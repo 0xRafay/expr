@@ -50,7 +50,8 @@ Node *parse_num(TokenList *tokenlist, size_t *pos) {
     if (t.type == NUM) {
         return mek_num(t.value);
     }
-    return 0;
+    fprintf(stderr, "error: expected a number (type = 0), got type %d\n", t.type);
+    exit(1);
 }
 
 Node *parse_mult_and_div(TokenList *tokenlist, size_t *pos) {
@@ -61,7 +62,7 @@ Node *parse_mult_and_div(TokenList *tokenlist, size_t *pos) {
 
     // in the first iteration
     // by this point, i assume, we have <num> <op>
-    
+
     while (op_token.type == MULT || op_token.type == DIV) {
 
         forward(tokenlist, pos);
