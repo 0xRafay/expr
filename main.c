@@ -4,7 +4,8 @@
 #include "parser/parser.h"
 
 int main() {
-    char input[] = "90 + 60 * 80 - 45 / 32 + 90";
+    // input is malformed rn
+    char input[] = "90 + 60 * * 80 - 45 / 32 + 90";
     /*
         printf("Enter Expr: ");
         if (fgets(input, sizeof(input), stdin) == NULL) {
@@ -12,7 +13,7 @@ int main() {
         }
     */
 
-    printf("%s", input);
+    printf("%s\n", input);
     TokenList list = lexer(input);
 
     parser(&list);

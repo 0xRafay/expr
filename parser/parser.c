@@ -1,6 +1,13 @@
 #include "parser.h"
 #include "../lexer/lexer.h"
 
+// something is wrong rn,
+// How it was before:
+// normal tree was right-associative, with no precendence
+// What I have Done:
+// Made tree actually top down. by replacing recursion, and using while loops
+// add precendence
+
 Token forward(TokenList *tokenlist, size_t *pos) {
     return tokenlist->token[(*pos)++];
 }
@@ -38,6 +45,58 @@ Node *mek_op(TokenType op, Node *left, Node *right) {
 
     return n;
 }
+Node *parse_num(TokenList *tokenlist, size_t *pos) {
+    Token t = forward(tokenlist, pos);
+    if (t.type == NUM) {
+        return mek_num(t.value);
+    }
+    return 0;
+}
+
+Node *parse_mult_and_div(TokenList *tokenlist, size_t *pos) {
+
+    Node *left = parse_num(tokenlist, pos);
+    // in an expr, an op on the right side is not garunteed. potential edge case
+    Token op_token = peek(tokenlist, pos);
+
+    // in the first iteration
+    // by this point, i assume, we have <num> <op>
+    
+    while (op_token.type == MULT || op_token.type == DIV) {
+
+        forward(tokenlist, pos);
+
+        Node *right = parse_num(tokenlist, pos);
+        left = mek_op(op_token.type, left, right);
+        op_token = peek(tokenlist, pos);
+    }
+    return left;
+}
+
+// top-down, left-to-right, left-associative
+Node *parse_plus_and_minus(TokenList *tokenlist, size_t *pos) {
+    // for now, it can make something like
+    // <NUM> <OP> <NUM> <OP> <NUM> ...
+    // left op right left op right
+
+    // when i write this, i assume it as mult and div
+    // because, for the tree to have precendence,
+    // we need to first eval mult and div
+    Node *left = parse_mult_and_div(tokenlist, pos);
+
+    // not actually the op_token, but we assume it is.
+    Token op_token = peek(tokenlist, pos);
+
+    while (op_token.type == PLUS || op_token.type == MINUS) {
+        forward(tokenlist, pos);
+        // recursion happens here
+        Node *right = parse_mult_and_div(tokenlist, pos);
+        left = mek_op(op_token.type, left, right);
+        op_token = peek(tokenlist, pos);
+    }
+    return left;
+}
+
 void print_ast(Node *node, int indent) {
     if (node == NULL) {
         return;
@@ -55,47 +114,10 @@ void print_ast(Node *node, int indent) {
     }
 }
 
-Node *parse_num(TokenList *tokenlist, size_t *pos) {
-    Token t = forward(tokenlist, pos);
-    return mek_num(t.value);
-}
-Node *parse_terms(TokenList *tokenlist, size_t *pos) {
-
-    Node *left = parse_num(tokenlist, pos);
-
-    Token op_token = peek(tokenlist, pos);
-
-    while (op_token.type == MULT || op_token.type == DIV) {
-        forward(tokenlist, pos);
-        Node *right = parse_num(tokenlist, pos);
-        left = mek_op(op_token.type, left, right);
-        op_token = peek(tokenlist, pos);
-    }
-    return left;
-}
-
-// top-down, left-to-right, left-associative
-Node *parse_expr(TokenList *tokenlist, size_t *pos) {
-    // for now, it can make something like
-    // <NUM> <OP> <NUM> <OP> <NUM> ...
-    Node *left = parse_terms(tokenlist, pos);
-
-    // not actually the op_token, but we assume it is.
-    Token op_token = peek(tokenlist, pos);
-
-    while (op_token.type == PLUS || op_token.type == MINUS) {
-        forward(tokenlist, pos);
-        // recursion happens here
-        Node *right = parse_terms(tokenlist, pos);
-        left = mek_op(op_token.type, left, right);
-        op_token = peek(tokenlist, pos);
-    }
-    return left;
-}
 Node *parser(TokenList *tokenlist) {
     size_t pos = 0;
 
-    Node *root = parse_expr(tokenlist, &pos);
+    Node *root = parse_plus_and_minus(tokenlist, &pos);
 
     printf("\nAST!!!\n\n");
     print_ast(root, 0);
