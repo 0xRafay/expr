@@ -11,6 +11,7 @@
 Token forward(TokenList *tokenlist, size_t *pos) {
     return tokenlist->token[(*pos)++];
 }
+/* returns token at current positon */
 Token peek(TokenList *tokenlist, size_t *pos) { return tokenlist->token[*pos]; }
 
 Node *node_init() {
@@ -45,6 +46,10 @@ Node *mek_op(TokenType op, Node *left, Node *right) {
 
     return n;
 }
+/* 
+ * - forwards by one character 
+ * - makes a number token, meaning it has no leaf nodes
+ */
 Node *parse_num(TokenList *tokenlist, size_t *pos) {
     Token t = forward(tokenlist, pos);
     if (t.type == NUM) {
